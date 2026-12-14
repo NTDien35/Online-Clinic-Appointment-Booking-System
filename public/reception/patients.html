@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient directory – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Patient directory</h1>
+          <p>Search by name (with or without accents), phone number or patient ID such as PT000012.</p>
+        </div>
+        <a class="btn" href="/reception/add-patient.html">Add patient</a>
+      </div>
+
+      <form id="search-form" class="search-bar" role="search">
+        <label for="q" class="sr-only">Search patients</label>
+        <input id="q" name="q" type="search" placeholder="e.g. nguyen hung, 0901 234 567 or PT000003" autocomplete="off" autofocus>
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <p class="search-meta" id="meta" aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Patient ID</th><th>Name</th><th>Phone</th><th>Date of birth</th><th>Gender</th><th>Registered via</th></tr>
+          </thead>
+          <tbody id="results"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/reception-directory.js"></script>
+</body>
+</html>

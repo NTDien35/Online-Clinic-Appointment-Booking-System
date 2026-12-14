@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic performance – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main stack-lg">
+      <div class="page-head">
+        <div>
+          <h1>Clinic Performance</h1>
+          <p>Which doctors saw the most patients this month, and when patients book. Use it to plan doctor shifts.</p>
+        </div>
+        <form class="toolbar" id="month-form">
+          <div class="field">
+            <label for="month">Month</label>
+            <input id="month" type="month" required>
+          </div>
+          <button type="button" class="btn link" id="this-month">This month</button>
+        </form>
+      </div>
+      <div id="notice" class="hidden"></div>
+
+      <div class="stats" id="summary"></div>
+
+      <div class="report-grid">
+        <section class="chart-card">
+          <h2>Top doctors by consultations</h2>
+          <p class="sub">Completed visits in the month, most first.</p>
+          <div class="chart" id="doctors-chart" data-title="Completed consultations per doctor"></div>
+          <div class="table-wrap after-form">
+            <table>
+              <thead><tr><th>Rank</th><th>Doctor</th><th class="right">Consultations</th><th class="right">Bookings</th><th class="right">Cancelled</th></tr></thead>
+              <tbody id="doctors-table"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="chart-card">
+          <h2>Bookings by start hour</h2>
+          <p class="sub" id="peak-sub">Cancelled bookings are not counted.</p>
+          <div class="chart" id="hours-chart" data-title="Bookings by start hour"></div>
+          <div class="table-wrap after-form">
+            <table>
+              <thead><tr><th>Peak hours</th><th class="right">Bookings</th><th class="right">Share of month</th></tr></thead>
+              <tbody id="peak-table"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/admin-performance.js"></script>
+</body>
+</html>

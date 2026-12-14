@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor schedules – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main stack-lg">
+      <div class="page-head">
+        <div>
+          <h1>Doctor schedules</h1>
+          <p>Set the days a doctor works, their break and how long each appointment slot is. Patients can only pick times inside these hours.</p>
+        </div>
+      </div>
+
+      <div class="field doctor-picker">
+        <label for="doctor">Doctor</label>
+        <select id="doctor"></select>
+      </div>
+
+      <section class="panel" id="editor">
+        <div id="notice" class="hidden"></div>
+        <form id="schedule-form" class="stack" novalidate>
+          <div class="field slot-field">
+            <label for="slotMinutes">Slot interval</label>
+            <select id="slotMinutes" name="slotMinutes">
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="20">20 minutes</option>
+              <option value="30">30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60">60 minutes</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="week-table">
+              <thead>
+                <tr><th>Day</th><th>Working</th><th>Start</th><th>End</th><th>Break start <span class="optional">(optional)</span></th><th>Break end</th></tr>
+              </thead>
+              <tbody id="week"></tbody>
+            </table>
+          </div>
+          <div class="row">
+            <button class="btn" type="submit">Update</button>
+            <span class="muted small" id="last-updated"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="stack" id="preview-section">
+        <div class="panel-head">
+          <h2>Booking calendar, next 7 days</h2>
+          <span class="spacer"></span>
+          <a id="public-link" href="/">Open the doctor’s public page</a>
+        </div>
+        <div id="preview"></div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin-schedules.js"></script>
+</body>
+</html>

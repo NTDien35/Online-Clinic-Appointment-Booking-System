@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main stack-lg">
+      <p class="small"><a href="/reception/patients.html">Patient directory</a></p>
+      <div id="notice" class="hidden"></div>
+
+      <section id="profile" class="hidden stack-lg">
+        <div class="page-head">
+          <div>
+            <span class="band" id="p-code"></span>
+            <h1 id="p-name"></h1>
+            <p id="p-summary"></p>
+          </div>
+          <a class="btn" id="book-link" href="/reception/book.html">Book appointment</a>
+        </div>
+
+        <div class="split">
+          <section class="panel">
+            <h2 class="panel-head">Record</h2>
+            <dl class="dl">
+              <dt>Date of birth</dt><dd class="num" id="p-dob"></dd>
+              <dt>Gender</dt><dd id="p-gender"></dd>
+              <dt>Registered via</dt><dd id="p-source"></dd>
+              <dt>Online account</dt><dd id="p-account"></dd>
+              <dt>Record created</dt><dd id="p-created"></dd>
+              <dt>Last updated</dt><dd id="p-updated"></dd>
+            </dl>
+          </section>
+
+          <section class="panel">
+            <h2 class="panel-head">Contact and medical notes</h2>
+            <form id="edit-form" class="form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="phone">Phone number</label>
+                  <input id="phone" name="phone" type="tel" required autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="email">Email <span class="optional">(optional)</span></label>
+                  <input id="email" name="email" type="email" autocomplete="off">
+                </div>
+                <div class="field full">
+                  <label for="address">Address <span class="optional">(optional)</span></label>
+                  <input id="address" name="address" maxlength="255" autocomplete="off">
+                </div>
+                <div class="field full">
+                  <label for="allergies">Allergies <span class="optional">(optional)</span></label>
+                  <input id="allergies" name="allergies" maxlength="500" placeholder="e.g. Penicillin, seafood" autocomplete="off">
+                  <p class="hint">Shown to the doctor on their daily schedule.</p>
+                </div>
+                <div class="field full">
+                  <label for="medicalNotes">Medical notes <span class="optional">(optional)</span></label>
+                  <textarea id="medicalNotes" name="medicalNotes" maxlength="2000" placeholder="e.g. Type 2 diabetes, on metformin"></textarea>
+                </div>
+              </div>
+              <div class="row">
+                <button class="btn" type="submit">Save Changes</button>
+                <button class="btn secondary" type="reset" id="undo">Undo changes</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <section class="stack">
+          <h2>Appointment history</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Time</th><th>Doctor</th><th>Reason</th><th>Status</th></tr></thead>
+              <tbody id="history"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/reception-patient.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service & Schedule Management – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main stack-lg">
+      <div class="page-head">
+        <div>
+          <h1>Service &amp; Schedule Management</h1>
+          <p>All services and doctor schedules in one place. Filter by specialty or status to check what the clinic currently offers.</p>
+        </div>
+      </div>
+
+      <form class="toolbar" id="filters">
+        <div class="field">
+          <label for="specialty">Specialty</label>
+          <select id="specialty"><option value="">All specialties</option></select>
+        </div>
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="">All statuses</option>
+            <option value="active">Active</option>
+            <option value="archived">Archived / not working</option>
+          </select>
+        </div>
+        <button type="button" class="btn secondary" id="clear">Clear filters</button>
+      </form>
+
+      <section class="stack">
+        <div class="panel-head">
+          <h2>Medical services</h2>
+          <p id="service-count" aria-live="polite"></p>
+          <span class="spacer"></span>
+          <a href="/admin/services.html">Add a service</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Service</th><th>Specialty</th><th class="right">Duration</th><th class="right">Fee</th><th class="right">Bookings</th><th>Status</th></tr></thead>
+            <tbody id="services"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="stack">
+        <div class="panel-head">
+          <h2>Doctor schedules</h2>
+          <p id="doctor-count" aria-live="polite"></p>
+          <span class="spacer"></span>
+          <a href="/admin/schedules.html">Edit working hours</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Doctor</th><th>Specialty</th><th>Working days</th><th class="right">Slot</th><th>Status</th></tr></thead>
+            <tbody id="doctors"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin-records.js"></script>
+</body>
+</html>

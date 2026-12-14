@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reschedule – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main stack">
+      <p class="small"><a href="/patient/">My appointments</a></p>
+      <div class="page-head">
+        <div>
+          <h1>Reschedule appointment</h1>
+          <p id="current"></p>
+        </div>
+      </div>
+      <div id="notice" class="hidden"></div>
+      <section class="panel stack" id="picker">
+        <div class="panel-head">
+          <h2>Choose a new time</h2>
+          <span class="spacer"></span>
+          <button class="btn secondary small" type="button" id="prev-week">Previous week</button>
+          <button class="btn secondary small" type="button" id="next-week">Next week</button>
+        </div>
+        <div id="board"></div>
+        <div class="row">
+          <button class="btn" type="button" id="confirm" disabled>Move appointment</button>
+          <span class="muted" id="chosen"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/reschedule.js"></script>
+</body>
+</html>

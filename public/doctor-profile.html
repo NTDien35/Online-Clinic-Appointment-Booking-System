@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+
+  <main class="wrap stack-lg">
+    <p class="small"><a href="/#doctors">All doctors</a></p>
+    <div id="notice" class="hidden"></div>
+
+    <section id="profile" class="split hidden">
+      <div class="stack">
+        <div class="row">
+          <div class="avatar" id="avatar" aria-hidden="true"></div>
+          <div>
+            <h1 id="doc-name"></h1>
+            <p class="muted" id="doc-specialty"></p>
+          </div>
+        </div>
+        <p id="doc-bio"></p>
+        <dl class="dl">
+          <dt>Experience</dt><dd id="doc-years"></dd>
+          <dt>Consultation fee</dt><dd id="doc-fee" class="num"></dd>
+          <dt>Appointment length</dt><dd id="doc-slot" class="num"></dd>
+        </dl>
+      </div>
+      <div class="panel">
+        <h2 class="small muted">Weekly working hours</h2>
+        <table class="num">
+          <tbody id="doc-hours"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="calendar-section" class="hidden">
+      <div class="panel-head">
+        <h2>Free times</h2>
+        <span class="spacer"></span>
+        <button class="btn secondary" type="button" id="prev-week">Previous week</button>
+        <button class="btn secondary" type="button" id="next-week">Next week</button>
+      </div>
+      <p class="small muted" id="board-hint">Choose a free time to book it.</p>
+      <div id="board"></div>
+      <div class="slot-legend">
+        <span><span class="slot">08:00</span> Free</span>
+        <span><span class="slot booked"><span aria-hidden="true">08:30</span></span> Booked</span>
+        <span class="live" id="updated"></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/doctor-profile.js"></script>
+</body>
+</html>

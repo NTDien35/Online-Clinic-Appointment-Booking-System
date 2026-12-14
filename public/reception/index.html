@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Today’s appointments – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1 id="title">Today’s appointments</h1>
+          <p>Check patients in when they arrive and mark the visit Completed after the consultation. Doctors see each change on their schedule.</p>
+        </div>
+        <a class="btn secondary" id="export-csv" href="/api/appointments/export.csv" download>Export to CSV</a>
+        <a class="btn" href="/reception/book.html">Book appointment</a>
+      </div>
+
+      <form class="toolbar" id="filters" role="search">
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" type="date">
+        </div>
+        <div class="field">
+          <label for="doctor">Doctor</label>
+          <select id="doctor"><option value="">All doctors</option></select>
+        </div>
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="">All except cancelled</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="checked_in">Checked-In</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="field grow">
+          <label for="q">Find a booking</label>
+          <input id="q" type="search" placeholder="Patient name, phone, PT or AP code" autocomplete="off">
+        </div>
+      </form>
+
+      <div class="chips" id="counts" aria-live="polite"></div>
+      <div id="notice" class="hidden"></div>
+
+      <div class="table-wrap">
+        <table class="queue">
+          <thead>
+            <tr><th>Time</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Status</th><th class="right">Action</th></tr>
+          </thead>
+          <tbody id="rows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="live after-form" id="updated"></p>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/reception-queue.js"></script>
+</body>
+</html>

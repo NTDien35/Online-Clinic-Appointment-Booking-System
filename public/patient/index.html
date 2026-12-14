@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My appointments – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1 id="greeting">My appointments</h1>
+          <p>Your upcoming visits and past visit history. You can reschedule or cancel up to 4 hours before a visit.</p>
+        </div>
+        <a class="btn" href="/find.html">Book an appointment</a>
+      </div>
+
+      <div id="notice" class="hidden"></div>
+
+      <section class="split patient-layout">
+        <div>
+          <div class="tabs" role="tablist" aria-label="Appointments">
+            <button type="button" role="tab" id="tab-upcoming" aria-selected="true" aria-controls="panel">Upcoming</button>
+            <button type="button" role="tab" id="tab-past" aria-selected="false" aria-controls="panel">History</button>
+          </div>
+          <div id="panel" role="tabpanel" class="appt-list" aria-live="polite"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>My details</h2>
+            <span class="band" id="p-code"></span>
+          </div>
+          <dl class="dl">
+            <dt>Phone</dt><dd class="num" id="p-phone"></dd>
+            <dt>Email</dt><dd id="p-email"></dd>
+            <dt>Date of birth</dt><dd class="num" id="p-dob"></dd>
+            <dt>Gender</dt><dd id="p-gender"></dd>
+          </dl>
+          <p class="small muted after-form">Show your patient ID at reception when you arrive. To change your phone number or allergy notes, ask the front desk.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/patient-dashboard.js"></script>
+</body>
+</html>

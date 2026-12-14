@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User accounts – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>User accounts</h1>
+          <p>Deactivate duplicate or invalid accounts. An inactive account can no longer log in, and any open session ends at once. Accounts with upcoming appointments must have them cancelled or completed first.</p>
+        </div>
+      </div>
+
+      <form class="toolbar" id="filters" role="search">
+        <div class="field">
+          <label for="role">Role</label>
+          <select id="role">
+            <option value="">All roles</option>
+            <option value="patient">Patient</option>
+            <option value="doctor">Doctor</option>
+            <option value="receptionist">Receptionist</option>
+            <option value="admin">Clinic admin</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="">All</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="field grow">
+          <label for="q">Find an account</label>
+          <input id="q" type="search" placeholder="Name, email, phone or PT code" autocomplete="off">
+        </div>
+      </form>
+
+      <div class="chips" id="counts" aria-live="polite"></div>
+      <div id="notice" class="hidden"></div>
+
+      <div class="table-wrap">
+        <table class="queue">
+          <thead>
+            <tr><th>Name</th><th>Role</th><th>Login</th><th class="right">Upcoming</th><th>Status</th><th class="right">Action</th></tr>
+          </thead>
+          <tbody id="rows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin-users.js"></script>
+</body>
+</html>

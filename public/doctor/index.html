@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My schedule – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main stack-lg">
+      <div class="page-head">
+        <div>
+          <h1 id="greeting">My schedule</h1>
+          <p id="subtitle"></p>
+        </div>
+        <div class="field">
+          <label for="date">Day</label>
+          <input id="date" type="date">
+        </div>
+      </div>
+
+      <div id="notice" class="hidden"></div>
+
+      <section class="stack">
+        <div class="panel-head">
+          <h2 id="day-title">Today</h2>
+          <span class="spacer"></span>
+          <span class="live" id="updated"></span>
+        </div>
+        <div class="appt-list" id="day" aria-live="polite"></div>
+      </section>
+
+      <section class="split">
+        <div class="panel">
+          <h2 class="panel-head">Weekly working hours</h2>
+          <table class="num"><tbody id="hours"></tbody></table>
+          <p class="small muted after-form">Need different hours? Ask the clinic admin to update your schedule.</p>
+        </div>
+        <div class="panel">
+          <h2 class="panel-head">My profile</h2>
+          <dl class="dl">
+            <dt>Specialty</dt><dd id="d-specialty"></dd>
+            <dt>Experience</dt><dd id="d-years"></dd>
+            <dt>Consultation fee</dt><dd class="num" id="d-fee"></dd>
+            <dt>Slot length</dt><dd class="num" id="d-slot"></dd>
+          </dl>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/doctor-dashboard.js"></script>
+</body>
+</html>

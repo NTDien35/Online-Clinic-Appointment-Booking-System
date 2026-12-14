@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin dashboard – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main stack-lg">
+      <div class="page-head">
+        <div>
+          <h1 id="greeting">Dashboard</h1>
+          <p>Keep the service catalog and doctors’ working hours up to date so patients only see what the clinic can offer.</p>
+        </div>
+      </div>
+
+      <section class="stats" id="stats" aria-label="Clinic summary"></section>
+
+      <section class="stack">
+        <h2>Daily work</h2>
+        <div class="task-links">
+          <a class="task-link" href="/reception/"><strong>Today’s appointments</strong><span>Check in patients and complete visits</span></a>
+          <a class="task-link" href="/reception/book.html"><strong>Book an appointment</strong><span>For walk-in and phone-in patients</span></a>
+          <a class="task-link" href="/reception/patients.html"><strong>Find a patient</strong><span>Search by name, phone or patient ID</span></a>
+        </div>
+      </section>
+
+      <section class="stack">
+        <h2>Catalog, schedules and accounts</h2>
+        <div class="task-links">
+          <a class="task-link" href="/admin/services.html"><strong>Medical services</strong><span>Add, archive or restore services</span></a>
+          <a class="task-link" href="/admin/schedules.html"><strong>Set a doctor’s working hours</strong><span>Working days, breaks and slot length</span></a>
+          <a class="task-link" href="/admin/records.html"><strong>Service &amp; schedule records</strong><span>Filter by specialty or status</span></a>
+          <a class="task-link" href="/admin/users.html"><strong>User accounts</strong><span>Deactivate duplicate or invalid accounts</span></a>
+        </div>
+      </section>
+
+      <section class="stack">
+        <h2>Reports</h2>
+        <div class="task-links">
+          <a class="task-link" href="/admin/reports.html"><strong>Appointments by specialty</strong><span>Completed and cancelled per department</span></a>
+          <a class="task-link" href="/admin/performance.html"><strong>Clinic performance</strong><span>Top doctors and peak hours this month</span></a>
+          <a class="task-link" href="/admin/emails.html"><strong>Email log</strong><span>Confirmations and reminders sent to patients</span></a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>

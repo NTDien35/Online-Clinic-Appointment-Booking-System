@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClinicCare – Book a clinic visit</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>See a doctor without waiting on the phone</h1>
+        <p class="lead">Search by doctor, specialty or what is bothering you, see who is free, and book a time online.</p>
+        <form class="hero-search" action="/find.html" method="get" role="search">
+          <label for="hero-q" class="sr-only">Search doctors and services</label>
+          <input id="hero-q" name="q" type="search" placeholder="e.g. đau họng, Pediatrics, Dr. An" autocomplete="off">
+          <button class="btn" type="submit">Search</button>
+        </form>
+        <p class="small muted after-form">Or <a href="/find.html">browse all doctors</a> by specialty, fee and date.</p>
+      </div>
+      <div class="next-free">
+        <h2>Next free times</h2>
+        <ul id="next-free" aria-live="polite"><li class="muted">Loading free times…</li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <header>
+        <h2>Services and fees</h2>
+        <p id="service-count"></p>
+      </header>
+      <div class="filters" id="specialty-filters" role="group" aria-label="Filter services by specialty"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Service</th><th>Specialty</th><th class="right">Duration</th><th class="right">Fee</th></tr>
+          </thead>
+          <tbody id="services-body"><tr><td colspan="4" class="empty">Loading services…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="doctors">
+      <header>
+        <h2>Our doctors</h2>
+        <p>Open a doctor’s page to see their free times and book.</p>
+      </header>
+      <div class="doctor-list" id="doctor-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">ClinicCare Outpatient Clinic, 123 Nguyễn Văn Cừ, Ward 4, District 5, Ho Chi Minh City. Front desk: 028 1000 0098.</div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/portal.js"></script>
+</body>
+</html>

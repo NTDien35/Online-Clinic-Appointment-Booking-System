@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appointments by specialty – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main stack-lg">
+      <div class="page-head">
+        <div>
+          <h1>Appointments by Specialty</h1>
+          <p>How many bookings each department had in a period, and how many were completed or cancelled.</p>
+        </div>
+      </div>
+
+      <form class="toolbar" id="range" novalidate>
+        <div class="field">
+          <label for="from">From</label>
+          <input id="from" name="from" type="date" required>
+        </div>
+        <div class="field">
+          <label for="to">To</label>
+          <input id="to" name="to" type="date" required>
+        </div>
+        <div class="field">
+          <span class="label">Quick ranges</span>
+          <div class="row small">
+            <button type="button" class="btn link" data-preset="month">This month</button>
+            <button type="button" class="btn link" data-preset="last-month">Last month</button>
+            <button type="button" class="btn link" data-preset="90">Last 90 days</button>
+          </div>
+        </div>
+        <button class="btn" type="submit">Generate</button>
+      </form>
+      <div id="notice" class="hidden"></div>
+
+      <section id="result" class="stack hidden">
+        <div class="stats" id="totals"></div>
+        <div class="chart-card">
+          <h2 id="chart-title">Bookings per specialty</h2>
+          <p class="sub" id="chart-sub"></p>
+          <div class="legend" aria-hidden="true">
+            <span><i class="s1"></i>Completed</span><span><i class="s2"></i>Cancelled</span><span><i class="s3"></i>Upcoming</span>
+          </div>
+          <div class="chart" id="chart" data-title="Bookings per specialty, split into completed, cancelled and upcoming"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Specialty</th><th class="right">Total bookings</th><th class="right">Completed</th><th class="right">Cancelled</th><th class="right">Upcoming</th><th class="right">Cancellation rate</th></tr>
+            </thead>
+            <tbody id="table"></tbody>
+            <tfoot id="table-total"></tfoot>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/admin-reports.js"></script>
+</body>
+</html>

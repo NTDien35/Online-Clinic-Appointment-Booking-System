@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medical services – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Medical services</h1>
+          <p>New services appear on the patient booking portal as soon as you save them. Archived services are hidden from patients but stay in your records.</p>
+        </div>
+        <a class="btn secondary" href="/#services">View on booking portal</a>
+      </div>
+
+      <div class="stack-lg">
+        <section class="panel form-narrow">
+          <h2 class="panel-head">Add Medical Service</h2>
+          <div id="notice" class="hidden"></div>
+          <form id="service-form" class="form" novalidate>
+            <div class="field">
+              <label for="name">Service name</label>
+              <input id="name" name="name" maxlength="120" required placeholder="e.g. Blood Sugar Test">
+            </div>
+            <div class="field">
+              <label for="specialtyId">Specialty</label>
+              <select id="specialtyId" name="specialtyId" required>
+                <option value="">Choose a specialty</option>
+              </select>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="durationMinutes">Duration (minutes)</label>
+                <input id="durationMinutes" name="durationMinutes" type="number" min="5" max="480" step="5" required inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="fee">Consultation fee (VND)</label>
+                <input id="fee" name="fee" type="number" min="0" step="1000" required inputmode="numeric" aria-describedby="fee-preview">
+                <p class="hint num" id="fee-preview"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="description">Description <span class="optional">(optional)</span></label>
+              <textarea id="description" name="description" maxlength="500" placeholder="What the patient should expect"></textarea>
+            </div>
+            <div class="row">
+              <button class="btn" type="submit">Save</button>
+              <button class="btn secondary" type="reset">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="stack">
+          <div class="panel-head">
+            <h2>Catalog</h2>
+            <p id="catalog-count"></p>
+          </div>
+          <div id="catalog-notice" class="hidden"></div>
+          <div class="table-wrap">
+            <table class="queue">
+              <thead><tr><th>Service</th><th>Specialty</th><th class="right">Duration</th><th class="right">Fee</th><th>Status</th><th class="right">Action</th></tr></thead>
+              <tbody id="catalog"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin-services.js"></script>
+</body>
+</html>

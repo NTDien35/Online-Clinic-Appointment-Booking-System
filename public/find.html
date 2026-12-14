@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find a doctor – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+
+  <main class="wrap stack-lg find-page">
+    <div class="page-head">
+      <div>
+        <h1>Find a doctor</h1>
+        <p>Type a doctor’s name, a specialty or a symptom, in English or Vietnamese.</p>
+      </div>
+    </div>
+
+    <form id="search-form" class="search-bar" role="search">
+      <label for="q" class="sr-only">Search doctors and services</label>
+      <input id="q" name="q" type="search" placeholder="e.g. đau ngực, skin rash, Dr. Bích" autocomplete="off">
+      <button class="btn" type="submit">Search</button>
+    </form>
+
+    <div class="find-layout">
+      <aside class="panel filter-panel" aria-label="Filters">
+        <div class="field">
+          <label for="specialty">Specialty</label>
+          <select id="specialty"><option value="">All specialties</option></select>
+        </div>
+        <div class="field">
+          <label for="maxFee">Consultation fee</label>
+          <select id="maxFee">
+            <option value="">Any fee</option>
+            <option value="200000">Up to 200.000 ₫</option>
+            <option value="250000">Up to 250.000 ₫</option>
+            <option value="300000">Up to 300.000 ₫</option>
+            <option value="400000">Up to 400.000 ₫</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="date">Available on</label>
+          <input id="date" type="date">
+          <div class="row small">
+            <button type="button" class="btn link" data-day="0">Today</button>
+            <button type="button" class="btn link" data-day="1">Tomorrow</button>
+          </div>
+        </div>
+        <button type="button" class="btn secondary" id="clear">Clear filters</button>
+      </aside>
+
+      <section aria-live="polite">
+        <p class="search-meta" id="meta"></p>
+        <p class="match-note hidden" id="symptom-note"></p>
+        <h2 class="small muted">Doctors</h2>
+        <div id="doctors"></div>
+        <h2 class="small muted section-gap">Services</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Service</th><th>Specialty</th><th class="right">Duration</th><th class="right">Fee</th></tr></thead>
+            <tbody id="services"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/find.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add patient – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Add patient</h1>
+          <p>Register a walk-in or phone-in patient. The new record gets a patient ID and can be picked for booking straight away.</p>
+        </div>
+      </div>
+
+      <section class="panel form-panel">
+        <div id="notice" class="hidden"></div>
+        <form id="patient-form" class="form-grid" novalidate>
+          <div class="field full">
+            <label for="fullName">Full name</label>
+            <input id="fullName" name="fullName" maxlength="100" required autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" required placeholder="0901234567" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="dob">Date of birth</label>
+            <input id="dob" name="dob" type="date" required>
+          </div>
+          <div class="field">
+            <span class="label" id="gender-label">Gender</span>
+            <div class="choice-row" role="radiogroup" aria-labelledby="gender-label">
+              <label><input type="radio" name="gender" value="female"> Female</label>
+              <label><input type="radio" name="gender" value="male"> Male</label>
+              <label><input type="radio" name="gender" value="other"> Other</label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label" id="source-label">Registered via</span>
+            <div class="choice-row" role="radiogroup" aria-labelledby="source-label">
+              <label><input type="radio" name="source" value="walk-in" checked> Walk-in</label>
+              <label><input type="radio" name="source" value="phone-in"> Phone call</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="optional">(optional)</span></label>
+            <input id="email" name="email" type="email" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="address">Address <span class="optional">(optional)</span></label>
+            <input id="address" name="address" maxlength="255" autocomplete="off">
+          </div>
+          <div class="full row">
+            <button class="btn" type="submit">Create Profile</button>
+            <a class="btn secondary" href="/reception/patients.html">Cancel</a>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/reception-add.js"></script>
+</body>
+</html>

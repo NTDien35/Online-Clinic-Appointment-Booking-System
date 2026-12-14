@@ -1,0 +1,20 @@
+{
+  "name": "cliniccare",
+  "version": "1.0.0",
+  "description": "ClinicCare – Online Clinic Appointment Booking System (ICT Project Development, Hanoi University of Industry)",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
+    "seed": "node --disable-warning=ExperimentalWarning src/seed.js --reset",
+    "seed:history": "node --disable-warning=ExperimentalWarning src/seed.js --history"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "nodemailer": "^10.6.6"
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in – ClinicCare</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="auth">
+    <aside class="auth-side">
+      <a class="brand" href="/" id="brand">ClinicCare</a>
+      <blockquote>One account for patients, doctors and the front desk. Each person lands on the screen they need.</blockquote>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <h1>Log in</h1>
+        <p>Use the email or phone number linked to your ClinicCare account.</p>
+
+        <div id="notice" class="hidden"></div>
+        <form id="login-form" class="form" novalidate>
+          <div class="field">
+            <label for="identifier">Email or phone number</label>
+            <input id="identifier" name="identifier" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="btn" type="submit">Log In</button>
+        </form>
+        <p class="small after-form">New patient? <a href="/register.html">Create an account</a></p>
+
+        <div class="demo-accounts">
+          <p>Demo accounts (select one to fill the form):</p>
+          <table>
+            <tbody id="demo-accounts"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>
